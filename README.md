@@ -9,7 +9,7 @@ jobs, a read-only HTTP API, analytics, and a controlled migration path to
 SQLite. It also bundles eight specialist analysis tools as first-class
 components.
 
-**Author & Maintainer:** [Arush Shakya](https://github.com/agiprogrammerch) · [@agi_programmer](https://instagram.com/agi_programmer) · https://arushshakya.vercel.app/
+**Author & Maintainer:** [Arush Shakya](https://github.com/agiprogrammerch) · [@agi_programmer](https://instagram.com/agi_programmer) · agiprogrammer@protonmail.com · https://arushshakya.vercel.app/
 ---
 
 > ## ⚠️ First step: configure `config.json`
@@ -291,6 +291,44 @@ print(ReleaseChecker().run().to_dict())"
 ## Versioning
 
 TensorGate follows semantic versioning. The current release is **1.0**.
+
+## Developer & Maintainer
+
+TensorGate is designed, built, and maintained by **Arush Shakya**.
+
+|               |                                                         |
+|---------------|---------------------------------------------------------|
+| **Developer** | Arush Shakya                                            |
+| **Role**      | Author & Maintainer                                     |
+| **GitHub**    | [@agiprogrammerch](https://github.com/agiprogrammerch)  |
+| **Instagram** | [@agi_programmer](https://instagram.com/agi_programmer) |
+| **Email**     | agiprogrammer@protonmail.com                            |
+| **Website**   | https://arushshakya.vercel.app/                         |
+
+TensorGate is an independent, single-maintainer project. All architecture,
+implementation, testing, and documentation are original work by the author
+unless otherwise noted in [LICENSE](LICENSE), which also credits the
+third-party components bundled with each sub-project.
+
+### Contributing
+
+Contributions are welcome. Please:
+
+1. Open an issue describing the change before submitting a pull request.
+2. Keep `core/` free of third-party dependencies — the standard library
+   only.
+3. Add tests for new behaviour and keep the full suite green
+   (`python3 -m pytest -q`).
+4. Run the release check before submitting
+   (`python3 -c "from core.release import ReleaseChecker; print(ReleaseChecker().run().to_dict())"`).
+5. Read [SECURITY.md](SECURITY.md) before touching anything
+   credential-related.
+
+### Reporting issues
+
+For bugs and feature requests, use GitHub Issues. For security matters, do
+**not** open a public issue — see the private reporting process described in
+[SECURITY.md](SECURITY.md).
 
 ## License
 
