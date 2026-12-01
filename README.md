@@ -9,8 +9,7 @@ jobs, a read-only HTTP API, analytics, and a controlled migration path to
 SQLite. It also bundles eight specialist analysis tools as first-class
 components.
 
-Developed by **Arush Shakya**.
-
+**Author & Maintainer:** [Arush Shakya](https://github.com/agiprogrammerch) · [@agi_programmer](https://instagram.com/agi_programmer) · https://arushshakya.vercel.app/
 ---
 
 > ## ⚠️ First step: configure `config.json`
