@@ -1,0 +1,72 @@
+TensorGate Proprietary License
+Version 1.0 — Copyright (c) 2026 Arush Shakya. All rights reserved.
+
+This software and associated documentation files (the "Software") are the
+proprietary and confidential property of the copyright holder.
+
+1. GRANT OF LICENSE
+
+   Subject to the terms of this license, the copyright holder grants you a
+   non-exclusive, non-transferable, revocable license to use the Software
+   solely for lawful purposes, on systems you own or are explicitly
+   authorized to test, and in accordance with all applicable laws.
+
+2. RESTRICTIONS
+
+   You may not, without prior written permission from the copyright
+   holder:
+
+   - sell, sublicense, rent, lease, or otherwise commercially exploit the
+     Software;
+   - redistribute the Software, in whole or in part, as part of another
+     product;
+   - remove or alter this license, the copyright notice, or any
+     attribution contained in the Software;
+   - use the Software for any unlawful, malicious, or unauthorized purpose.
+
+3. DUAL-USE NOTICE
+
+   The Software includes capabilities intended for authorized security
+   testing, digital forensics, and incident response. You are solely
+   responsible for ensuring that your use is lawful and authorized. The
+   copyright holder accepts no liability for misuse.
+
+4. THIRD-PARTY COMPONENTS
+
+   Several components bundle or invoke third-party software that is
+   distributed under its own license. Those components remain subject to
+   their original licenses, which this license does not override. In the
+   event of a conflict, the third-party license governs the third-party
+   component.
+
+   Bundled or invoked third-party components include:
+
+   - bulk_extractor (EntitySieve) — GNU General Public License
+   - TestDisk / PhotoRec / QPhotoRec (NovaMend) — GNU General Public License
+   - YARA (MYTH) — BSD-style license
+   - Flask (QuishStrike) — BSD-style license
+   - Pillow (QuishStrike) — HPND license
+   - librosa, NumPy, SciPy, PyQt6 and others — see each project's license
+
+   Consult the respective upstream projects for the complete and
+   authoritative license texts.
+
+5. DISCLAIMER OF WARRANTY
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+   IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES,
+   OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+   OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR
+   THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+6. TERMINATION
+
+   This license terminates automatically if you fail to comply with any of
+   its terms. Upon termination you must cease all use and destroy all
+   copies of the Software in your possession.
+
+Contact the copyright holder for licensing terms beyond those described
+here, including commercial and redistribution rights.

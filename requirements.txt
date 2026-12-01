@@ -1,0 +1,59 @@
+# TensorGate — project dependencies
+#
+# A single dependency list for TensorGate and every sub-project. It
+# replaces the separate requirements.txt files that used to live inside
+# darkvector/, droidoverwatch/, QuishStrike/ and forensicwave/.
+#
+# Install everything:
+#     pip install -r requirements.txt
+#
+# Only the packages each component actually imports are listed. Where the
+# import name differs from the distribution name, the distribution name is
+# used (PIL -> Pillow, docx -> python-docx, speech_recognition ->
+# SpeechRecognition). Transitive dependencies are resolved by pip.
+#
+# Components that need nothing beyond the standard library — droidoverwatch,
+# EntitySieve, MYTH, MemQuarry and NovaMend (which ship their own bundled
+# binaries) — are intentionally absent.
+
+
+# ── TensorGate core ────────────────────────────────────────────────────────
+# tensorgate.py and shared_notify.py
+requests>=2.31.0
+rich>=13.0.0
+# Imported directly by tensorgate.py for terminal width handling. Also a
+# transitive dependency of rich, but listed because it is imported directly.
+wcwidth>=0.8.3
+# Optional: Shodan lookups. Imported lazily inside the OSINT module, so
+# TensorGate runs without it; Shodan queries are simply unavailable.
+shodan>=1.31.0
+
+
+# ── QuishStrike ───────────────────────────────────────────
+# Web UI, QR rendering and exfiltration transports
+Flask>=3.0.0
+qrcode[pil]>=7.4.2
+Pillow>=10.0.0
+
+
+# ── DARKVECTOR ──────────────────────────
+# Terminal UI; rich is already listed under TensorGate core above.
+
+
+# ── ForensicWave ──────────────────────────────────────────────
+# Audio analysis, transcription, AI and reporting
+librosa>=0.10.1
+soundfile>=0.12.1
+pydub>=0.25.1
+SpeechRecognition>=3.10.0
+numpy>=1.24.3
+scipy>=1.10.1
+reportlab>=4.0.4
+python-docx>=0.8.11
+langdetect>=1.0.9
+openai>=1.3.0
+
+
+# ── Tests ───────────────────────────────────────────────────────────────────
+# The project regression suite. Not required to run TensorGate itself.
+pytest>=9.0

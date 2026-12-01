@@ -1,0 +1,11 @@
+EntitySieve was added to the uploaded TensorGate v9.0 tree.
+Existing modules were preserved. The TensorGate launcher adds:
+  [E] EntitySieve (Bulk Entity Extraction)
+
+Engine source:
+  vendor/bulk_extractor-2.2.0/
+Project-facing launcher:
+  entitysieve.py
+Build helper:
+  build_entitysieve.sh
+

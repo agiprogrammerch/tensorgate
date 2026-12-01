@@ -1,0 +1,254 @@
+.TH BULK_EXTRACTOR 1 "2026-08-17" "bulk_extractor 2.2.0" "User Commands"
+.SH NAME
+bulk_extractor \- extract forensic features from disk images, devices, files,
+and directories
+.SH SYNOPSIS
+.B bulk_extractor
+.B -o
+.I outdir
+.RI [ options ]
+.I image
+.br
+.B bulk_extractor
+.B -o
+.I outdir
+.B -R
+.I directory
+.RI [ options ]
+.SH DESCRIPTION
+.B bulk_extractor
+scans an image, file, raw device, or recursively selected directory for forensic
+features without parsing the file system.  It writes feature files, histograms,
+diagnostic records, and a DFXML report to
+.IR outdir .
+.
+Scanners can recursively inspect recognized derived data, such as compressed or
+encoded content.  The exact scanners and their defaults depend on the build;
+use
+.B -H
+to list them and their scanner-specific settings.
+.
+An existing output directory containing
+.B report.xml
+is resumed automatically.  Pages recorded as in progress when the prior run
+ended are deliberately skipped so that a data-dependent failure is not repeated.
+Use a new output directory for an independent scan, or
+.B -Z
+to remove an existing directory's contents before starting.
+.SH OUTPUT DIRECTORY
+.TP
+.B -o, --outdir \fIOUTDIR\fR
+Write results to
+.IR OUTDIR .
+This option is required for normal scans. When using
+.BR -p ,
+do not specify
+.BR -o .
+.SH INPUT AND OUTPUT OPTIONS
+.TP
+.B -R, --recurse
+Treat the input as a directory and recursively scan its files.  Do not use this
+option for a directory that represents one split or E01 image; supply the image
+itself instead.
+.TP
+.B -Z, --zap
+Recursively remove the contents of an existing output directory before scanning.
+Use with care.
+.TP
+.B -Y, --scan \fISTART\fR[\-\fIEND\fR]
+Scan only the specified byte-offset range.
+.TP
+.B -z, --page_start \fIPAGE\fR
+Begin scanning at page number
+.IR PAGE .
+.TP
+.B -p, --path \fIPATH\fR
+Print a forensic path instead of performing a normal scan.
+.I PATH
+may include an optional length and
+.B /h
+for hexadecimal or
+.B /r
+for raw output.  Use
+.B -p -
+or
+.B -p -i
+for interactive input, or
+.B -p -http
+or
+.B -p --http
+for HTTP input.
+.TP
+.B -A, --offset_add \fIBYTES\fR
+Add
+.I BYTES
+to reported feature locations.
+.TP
+.B -b, --banner_file \fIFILE\fR
+Prepend the contents of
+.I FILE
+to feature files.
+.TP
+.B -r, --alert_list \fIFILE\fR
+Read the alert list from
+.IR FILE .
+.TP
+.B -w, --stop_list \fIFILE\fR
+Read the stop list from
+.IR FILE .
+.SH SCANNER AND SEARCH OPTIONS
+.TP
+.B -e, --enable \fISCANNER\fR
+Enable a scanner.  May be specified more than once.
+.TP
+.B -x, --disable \fISCANNER\fR
+Disable a scanner.  May be specified more than once.  Use
+.B -x all
+to disable every scanner before selectively enabling scanners.
+.TP
+.B -E, --enable_exclusive \fISCANNER\fR
+Disable all scanners except
+.IR SCANNER .
+.TP
+.B -P, --scanner_dir \fIDIR\fR
+Search
+.I DIR
+for loadable scanner modules.  May be specified more than once.  The default
+search path also includes the directories in the
+.B BE_PATH
+environment variable.
+.TP
+.B -S, --set \fINAME=VALUE\fR
+Set a scanner or feature-recorder configuration value.  May be specified more
+than once.  Use
+.B -H
+to discover supported names, and see
+.I doc/carving.md
+for carving settings.
+.TP
+.B -f, --find \fIPATTERN\fR
+Search for a pattern.  May be specified more than once.
+.TP
+.B -F, --find_file \fIFILE\fR
+Read search patterns from
+.IR FILE .
+May be specified more than once.
+.TP
+.B --find-case-sensitive
+Make patterns supplied by
+.B -f
+and
+.B -F
+case-sensitive.  Case-insensitive matching is the default.
+.SH PERFORMANCE OPTIONS
+.TP
+.B -j, --threads \fIN\fR
+Use
+.I N
+worker threads.
+.TP
+.B -J, --no_threads
+Read and process data in the primary thread.
+.TP
+.B -G, --pagesize \fIBYTES\fR
+Set the primary page size.
+.TP
+.B -g, --marginsize \fIBYTES\fR
+Set the page margin size.
+.TP
+.B -M, --max_depth \fIN\fR
+Set the maximum recursive-processing depth.
+.TP
+.B --dedupe-mode \fIN\fR
+Set duplicate processing: 0 preserves all recursive paths and carved objects,
+1 deduplicates ZIP recursion, and 2 uses legacy recursive and carved-object
+deduplication. The default is 2. Set the ZIP recursion limit with
+.B -S max_zip_depth=\fIN\fR
+(default 4).
+.TP
+.B -s, --sampling \fIFRACTION\fR[:\fIPASSES\fR]
+Set random-sampling parameters.
+.TP
+.B --max_minute_wait \fIMINUTES\fR
+Set the maximum time to wait for processing and shutdown after input is read.
+.TP
+.B --max_bad_alloc_errors \fIN\fR
+Set the number of allocation failures tolerated before the scan stops.
+.SH LOGGING AND INFORMATION OPTIONS
+.TP
+.B -d, --debug
+Enable debug-level diagnostic logging.  Numeric debug masks are no longer
+supported.
+.TP
+.B --log-level \fILEVEL\fR
+Set the diagnostic log level to
+.BR trace ,
+.BR debug ,
+.BR info ,
+.BR warning ,
+.BR error ,
+.BR critical ,
+or
+.BR off .
+.TP
+.B --log-file \fIFILE\fR
+Write diagnostics to
+.I FILE
+instead of the default
+.IR outdir /bulk_extractor.log .
+.TP
+.B -q, --quit
+Suppress status and performance output.
+.TP
+.B -0, --no_notify
+Disable real-time notifications.
+.TP
+.B -1, --version1
+Use version-1-style console notifications.
+.TP
+.B --notify_main_thread
+Display notifications in the main thread; useful with ThreadSanitizer.
+.TP
+.B --notify_async
+Display notifications asynchronously (the default).
+.TP
+.B -H, --info_scanners
+Report information about each scanner, including scanner-specific
+.B -S
+settings.
+.TP
+.B -V, --version
+Print the program version and exit.
+.TP
+.B -h, --help
+Print command-line help and exit.
+.SH ENVIRONMENT
+.TP
+.B BE_PATH
+A colon-separated list of directories in which to search for loadable scanner
+modules.
+.TP
+.B LOG_LEVEL
+Default diagnostic log level when
+.B --log-level
+is not supplied.
+.SH FILES
+.TP
+.I outdir/report.xml
+DFXML report describing the scan.
+.TP
+.I outdir/duplicates.txt
+Duplicate-buffer report.  Each data row contains the canonical first forensic
+path, an additional path, and the SHA-1 content hash, separated by tabs.  The
+file is created even when no duplicate buffers are found.
+.TP
+.I outdir/bulk_extractor.log
+Default diagnostic log file.
+.SH SEE ALSO
+.IR README.md ,
+.IR doc/carving.md ,
+.IR doc/logging.md ,
+and the published manuals at
+.B https://simsong.github.io/bulk_extractor/ .
+.SH AUTHOR
+Simson Garfinkel <simsong@acm.org>

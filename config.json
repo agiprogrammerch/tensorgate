@@ -1,0 +1,123 @@
+{
+    "telegram": {
+        "bot_token": "YOUR_BOT_TOKEN",
+        "chat_id": "YOUR_CHAT_ID",
+        "enabled": true
+    },
+    "ntfy": {
+        "enabled": true,
+        "topic": "NTFY_TOPIC",
+        "priority": "high"
+    },
+    "deauth_detector": {
+        "enabled": true,
+        "threshold": 10,
+        "window_seconds": 30
+    },
+    "heatmap": {
+        "refresh_seconds": 2
+    },
+    "network": {
+        "interface_mitm": "wlan0",
+        "interface_canary": "wlan1",
+        "gateway": "GATEWAY_OF_WIFI",
+        "subnet": "SUBNET_OF_WIFI",
+        "scan_interval": 60,
+        "arp_rate": 1,
+        "fixed_primary_ip": "FIXED_PRIMARY_IP",
+        "fixed_primary_mac": "FIXED_PRIMARY_MAC"
+    },
+    "mode": "safe",
+    "verbose": false,
+    "paths": {
+        "wordlist": "/home/PATH_TO_WORDLIST"
+    },
+    "apis": {
+        "virustotal": "YOUR_API_KEY",
+        "ipinfo": "YOUR_API_KEY",
+        "shodan": "YOUR_API_KEY",
+        "numverify": "YOUR_API_KEY",
+        "neutrino": "YOUR_API_KEY",
+        "neutrino_user_id": "YOUR_USER_ID",
+        "intelx": "YOUR_API_KEY"
+    },
+    "spiderfoot": {
+        "numverify": "",
+        "c99": "",
+        "neutrinoapi": "",
+        "intelx": "",
+        "twilio_sid": "",
+        "twilio_token": "",
+        "ipqualityscore": "",
+        "sociallinks": "",
+        "textmagic_username": "",
+        "textmagic_token": "",
+        "seon": "",
+        "abstractapi": ""
+    },
+    "quishstrike": {
+        "exfil": {
+            "email": {
+                "enabled": true,
+                "smtp_host": "smtp.gmail.com",
+                "smtp_port": 587,
+                "smtp_user": "YOUR_EMAIL",
+                "smtp_pass": "",
+                "to": "YOUR_EMAIL"
+            },
+            "telegram": {
+                "enabled": true,
+                "bot_token": "YOUR_BOT_TOKEN",
+                "chat_id": "YOUR_CHAT_ID"
+            }
+        },
+        "server": {
+            "host": "0.0.0.0",
+            "port": 8080,
+            "redirect_delay": 0.8
+        },
+        "tunnel": {
+            "provider": "cloudflared",
+            "tmole_path": "tmole",
+            "cloudflared_path": "cloudflared",
+            "ngrok_path": "ngrok",
+            "loclx_path": "loclx"
+        },
+        "qr": {
+            "dark_char": "\u2588",
+            "light_char": " ",
+            "use_unicode_blocks": true,
+            "border": 2
+        }
+    },
+    "forensicwave": {
+        "nvidia": {
+            "enabled": true,
+            "api_key": "YOUR_API_KEY",
+            "base_url": "https://integrate.api.nvidia.com/v1",
+            "model": "nvidia/nemotron-3-super-120b-a12b",
+            "timeout": 90,
+            "max_tokens": 2000,
+            "temperature": 0.3
+        },
+        "speech": {
+            "primary_engine": "google",
+            "fallback_engine": "sphinx",
+            "default_language": "auto",
+            "supported_languages": [
+                "auto",
+                "english",
+                "hindi",
+                "gujarati"
+            ]
+        },
+        "report": {
+            "output_dir": "/home/PATH_TO_PROJECT/tensorgate/reports/audio_forensic",
+            "default_format": "pdf"
+        },
+        "audio": {
+            "target_sample_rate": 16000,
+            "max_duration_seconds": 3600
+        }
+    }
+}
