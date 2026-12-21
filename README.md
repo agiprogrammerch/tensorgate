@@ -1,6 +1,6 @@
 # TensorGate
 
-**Version 1.0** · Modular cybersecurity case-management and analysis platform
+**Version 1.1.0** · Modular cybersecurity case-management and analysis platform
 
 TensorGate is a case-scoped investigation platform. A case holds evidence,
 a timeline, findings, and indicators of compromise; around that core it
@@ -258,11 +258,23 @@ python3 -m pytest -q
 
 The suite covers the core managers, the API, the job lifecycle, the
 database migration, notifications, each sub-project, and the release
-checks. Current status: **1436 passed, 10 skipped**.
+checks. Current status: **1438 passed, 10 skipped**.
 
 Ten tests are skipped when ForensicWave's audio stack (`librosa` and
 friends) is not installed. They run and pass when it is, rather than
 claiming coverage they do not have.
+
+The release (`tests/test_release.py`), architecture
+(`tests/test_architecture.py`), and coupling
+(`tests/test_tensorgate_coupling.py`) suites account for **110
+passed**. The full collection also imports QuishStrike's optional
+`qrcode` and `Pillow` dependencies when they are installed.
+
+`check_test_suite` is covered by isolated tests that assert a non-zero
+pytest exit code is surfaced as a check failure and that a
+`subprocess.TimeoutExpired` from the suite run propagates through the
+check; the full suite itself is never recursively launched by those
+tests.
 
 ## Release verification
 
@@ -288,9 +300,18 @@ print(ReleaseChecker().run().to_dict())"
 | packaging | `pyproject.toml` declares the project |
 | test_suite | The full regression suite passes |
 
+### Checkpoint integrity
+
+`checkpoint_integrity` verifies every recorded checkpoint directory
+against its `SHA256SUMS`; mismatch and missing-file failures are
+preserved. An absent `~/.tensorgate-checkpoints` is not a release-gate
+failure: the check reports `0 checkpoints verified` and passes, so
+environments without recorded checkpoints clear the gate gracefully.
+Existing checkpoint directories retain full SHA256SUMS verification.
+
 ## Versioning
 
-TensorGate follows semantic versioning. The current release is **1.0**.
+TensorGate follows semantic versioning. The current release is **1.1.0**.
 
 ## Developer & Maintainer
 

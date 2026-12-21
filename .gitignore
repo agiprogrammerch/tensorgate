@@ -37,3 +37,9 @@ dist/
 *.swo
 *~
 .DS_Store
+
+# Local vibe-corp orchestration state (never upload / never tag)
+state/
+HANDOVER.md
+ARCHITECTURE.md
+SPEC.md

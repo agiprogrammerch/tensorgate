@@ -263,7 +263,7 @@ def test_packaging_points_at_the_readme_and_license():
     assert project["readme"] == "README.md"
     assert project["license"]["file"] == "LICENSE"
     assert project["authors"][0]["name"] == "Arush Shakya"
-    assert project["version"].startswith("1.0")
+    assert project["version"] == "1.1.0"
 
 
 def test_packaging_check_detects_missing_manifest(tmp_path):
@@ -447,6 +447,53 @@ def test_test_suite_check_is_bounded_and_non_recursive():
     test_source = SourcePath(__file__).read_text(encoding="utf-8")
     needle = '"' + "-m" + '"' + ", " + '"' + "pytest" + '"'
     assert needle not in test_source
+
+
+# ==============================================================
+# Test-suite check edge cases (isolated, no recursive run)
+# ==============================================================
+
+def test_check_test_suite_non_zero_return_code(tmp_path, monkeypatch):
+    """A non-zero pytest exit code is surfaced as a check failure.
+
+    `subprocess.run` is stubbed so the real suite is never invoked.
+    """
+
+    import core.release as release_module
+
+    class _CompletedProcess:
+        returncode = 1
+        stdout = "collected 1 item\n\nFAILED tests/test_foo.py::test_bar\n"
+
+    monkeypatch.setattr(
+        release_module.subprocess,
+        "run",
+        lambda *args, **kwargs: _CompletedProcess(),
+    )
+
+    checker = ReleaseChecker(tmp_path)
+
+    with pytest.raises(ReleaseCheckFailure) as error:
+        checker.check_test_suite()
+
+    assert "test suite failed" in str(error.value)
+
+
+def test_check_test_suite_timeout_is_propagated(tmp_path, monkeypatch):
+    """A runaway suite raises `TimeoutExpired` instead of hanging the
+    release gate. `subprocess.run` is stubbed so no suite runs."""
+
+    import core.release as release_module
+
+    def _raise(*args, **kwargs):
+        raise release_module.subprocess.TimeoutExpired(cmd="pytest", timeout=900)
+
+    monkeypatch.setattr(release_module.subprocess, "run", _raise)
+
+    checker = ReleaseChecker(tmp_path)
+
+    with pytest.raises(release_module.subprocess.TimeoutExpired):
+        checker.check_test_suite()
 
 
 if __name__ == "__main__":  # pragma: no cover

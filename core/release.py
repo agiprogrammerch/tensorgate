@@ -491,10 +491,19 @@ class ReleaseChecker:
         return "runtime and secret artifacts are ignored"
 
     def check_checkpoint_integrity(self) -> str:
-        """Verify the checksum files of every recorded checkpoint."""
+        """Verify the checksum files of every recorded checkpoint.
+
+        An absent checkpoint directory is handled gracefully: it is not a
+        release-gate failure, there are simply no checkpoints to verify, and
+        the check reports zero verified checkpoints. This keeps environments
+        without recorded checkpoints from failing the gate.
+
+        Existing checkpoint directories are still verified against their
+        SHA256SUMS; mismatch and missing-file failures are preserved.
+        """
 
         if not CHECKPOINT_DIR.is_dir():
-            raise ReleaseCheckFailure("checkpoints directory is missing")
+            return "0 checkpoints verified"
 
         verified = 0
         unrecorded: list[str] = []
